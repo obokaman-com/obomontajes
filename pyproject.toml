@@ -1,0 +1,44 @@
+[project]
+name = "obomontajes"
+version = "0.1.0"
+description = "Montajes de vídeo de viaje dirigidos por Claude"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "osxphotos",
+  "pyobjc-framework-Vision",
+  "pyobjc-framework-AVFoundation",
+  "opencv-python-headless",
+  "scenedetect",
+  "librosa",
+  "yt-dlp",
+  "pydantic>=2",
+  "numpy",
+  "beat-this>=1.1.0",
+  "all-in-one-mlx>=1.0.14",
+  "demucs-mlx[convert]>=1.4.14",
+  "mlx-whisper>=0.4.3",
+]
+
+[project.scripts]
+tm = "tm.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-xdist>=3.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+# la pasada rápida por defecto, en 4 procesos; la completa, con los renders de verdad: `uv run pytest -q -m ""`; un
+# test suelto, sin procesos aparte: `-n 0`
+addopts = "-m 'not slow' -n 4"
+markers = ["slow: render de verdad con Remotion (pasada lenta, antes de cada commit)"]

@@ -1,0 +1,8 @@
+{"name": "Cálido (sereno, con sonido real)", "photo_min_s": 1.5, "photo_max_s": 5.0, "video_min_s": 1.5, "video_max_s": 7.0,
+ "hero_weight": 1.5, "fade_in": true, "fade_out_s": 2.5,
+ "cut_beats": {"calm": [8, 16], "high": [8]}, "video_min_beats": 4,
+ "transitions": {"calm": "crossfade", "high": "crossfade", "section": "crossfade", "drop": "crossfade", "high_every": 2},
+ "section_transition": "crossfade", "max_soft_transitions": 10, "max_accents": 0, "accent": "none",
+ "ken_burns": {"from": 1.0, "to": 1.05, "easing": "easeInOutCubic"},
+ "color": {"lut": null, "contrast": 1.0, "saturation": 0.98, "warmth": 0.08},
+ "title_font": "system", "music_fade_out_s": 1.0}

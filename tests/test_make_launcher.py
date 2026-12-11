@@ -1,0 +1,40 @@
+"""tools/make-launcher.sh: OboMontajes.app abre la app con doble clic y, con obomontajes://start (el «Arrancar» de la página
+sin servidor de la app instalada), arranca el servidor sin abrir otra pestaña."""
+import os
+import plistlib
+import subprocess
+import sys
+
+import pytest
+
+from tm.config import REPO
+
+pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="osacompile es de macOS")
+
+
+@pytest.fixture(scope="module")
+def app(tmp_path_factory):
+    dest = tmp_path_factory.mktemp("launcher") / "OboMontajes.app"
+    # sin registrarla en Launch Services: una copia de prueba no debe quedarse con obomontajes://
+    env = {**os.environ, "TM_LAUNCHER_NO_REGISTER": "1"}
+    subprocess.run([str(REPO / "tools" / "make-launcher.sh"), str(dest)], check=True, env=env, capture_output=True)
+    return dest
+
+
+def test_the_app_claims_the_obomontajes_url_scheme_under_its_own_id(app):
+    info = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+    assert info["CFBundleIdentifier"] == "local.obomontajes"
+    (kind,) = info["CFBundleURLTypes"]
+    assert kind["CFBundleURLSchemes"] == ["obomontajes"] and kind["CFBundleTypeRole"] == "Viewer"
+
+
+def test_a_double_click_opens_the_app_and_obomontajes_start_only_starts_the_server(app):
+    script = subprocess.run(["osadecompile", str(app / "Contents" / "Resources" / "Scripts" / "main.scpt")],
+                            capture_output=True, text=True, check=True).stdout
+    run, link = script.split("on open location")
+    assert "uv run tm app >" in run and "--no-open" not in run
+    assert "uv run tm app --no-open" in link
+
+
+def test_the_app_is_signed_after_its_info_plist_changes(app):
+    subprocess.run(["codesign", "--verify", "--strict", str(app)], check=True, capture_output=True)

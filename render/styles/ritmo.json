@@ -1,0 +1,8 @@
+{"name": "Ritmo (dinámico, estilo app)", "comfortable_shot_s": 2.0, "readable_shot_s": 1.5, "photo_min_s": 0.4, "photo_max_s": 2.0, "video_min_s": 0.4, "video_max_s": 3.0,
+ "hero_weight": 1.3, "fade_in": false, "fade_out_s": 0.8,
+ "cut_beats": {"calm": [2, 4], "high": [2, 4]}, "video_min_beats": 4,
+ "transitions": {"calm": "whip", "high": "whip", "section": "whip", "drop": "cut", "high_every": 2},
+ "section_transition": "whip", "max_soft_transitions": 10, "max_accents": 6, "accent": "flash",
+ "ken_burns": {"from": 1.0, "to": 1.16, "easing": "easeInOutCubic"},
+ "color": {"lut": null, "contrast": 1.12, "saturation": 1.15, "warmth": 0.0},
+ "title_font": "system", "music_fade_out_s": 0.3}

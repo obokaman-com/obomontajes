@@ -1,0 +1,156 @@
+{
+ "fps": 30,
+ "width": 960,
+ "height": 540,
+ "durationInFrames": 180,
+ "audio": "music_0.00_6.00_1.00_d5dbc58ca.m4a",
+ "items": [
+  {
+   "uuid": "p1",
+   "kind": "photo",
+   "from": 0,
+   "durationInFrames": 45,
+   "motion": {
+    "type": "kenburns",
+    "fit": "cover",
+    "aspect": 1.333333,
+    "start": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "end": [
+     0.5,
+     0.45,
+     0.769231
+    ]
+   },
+   "transition_in": "dip",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "extend": 10,
+   "transitionFrames": 12,
+   "file": "p1_0.00_0.00_960x540_whole_a80d00.jpg"
+  },
+  {
+   "uuid": "c1",
+   "kind": "video",
+   "from": 45,
+   "durationInFrames": 45,
+   "motion": {
+    "type": "none"
+   },
+   "transition_in": "crossfade",
+   "accent": "none",
+   "natural_audio": 0.8,
+   "extend": 8,
+   "transitionFrames": 10,
+   "file": "c1_0.50_2.27_960x540_f1.767-0.442_a80d00_v.mp4"
+  },
+  {
+   "uuid": "p1",
+   "kind": "pair",
+   "from": 90,
+   "durationInFrames": 45,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "left",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "whip",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "extend": 0,
+   "transitionFrames": 8,
+   "file": "p1_0.00_0.00_478x540_a80d00.jpg",
+   "pair_file": "p2_0.00_0.00_478x540_a80d00.jpg"
+  },
+  {
+   "uuid": "p2",
+   "kind": "photo",
+   "from": 135,
+   "durationInFrames": 45,
+   "motion": {
+    "type": "kenburns",
+    "fit": "cover",
+    "aspect": 1.333333,
+    "start": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "end": [
+     0.5,
+     0.45,
+     0.769231
+    ]
+   },
+   "transition_in": "cut",
+   "accent": "punch",
+   "natural_audio": 0.0,
+   "extend": 0,
+   "transitionFrames": 0,
+   "file": "p2_0.00_0.00_960x540_whole_a80d00.jpg"
+  }
+ ],
+ "titles": [
+  {
+   "text": "Sant Pau d'Ordal",
+   "sub": "29 de noviembre de 2026",
+   "t_in": 4.0,
+   "t_out": 6.0
+  }
+ ],
+ "style": {
+  "name": "Tráiler épico",
+  "comfortable_shot_s": 4.5,
+  "photo_min_s": 0.75,
+  "photo_max_s": 3.5,
+  "video_min_s": 1.0,
+  "video_max_s": 5.0,
+  "hero_weight": 1.6,
+  "fade_in": true,
+  "fade_out_s": 1.5,
+  "cut_beats": {
+   "calm": [
+    8,
+    16
+   ],
+   "high": [
+    4,
+    8
+   ]
+  },
+  "video_min_beats": 4,
+  "transitions": {
+   "calm": "crossfade",
+   "high": "cut",
+   "section": "cut",
+   "drop": "cut",
+   "high_every": 0
+  },
+  "section_transition": "crossfade",
+  "max_soft_transitions": 4,
+  "max_accents": 3,
+  "accent_gap_bars": 4,
+  "accent": "punch",
+  "ken_burns": {
+   "from": 1.0,
+   "to": 1.08,
+   "easing": "easeInOutCubic"
+  },
+  "color": {
+   "lut": null,
+   "contrast": 1.06,
+   "saturation": 1.05,
+   "warmth": 0.03
+  },
+  "title_font": "system",
+  "music_fade_out_s": 0.5
+ },
+ "pairGap": 4,
+ "fadeOutFrames": 30,
+ "titleFont": "SFNS.ttf"
+}

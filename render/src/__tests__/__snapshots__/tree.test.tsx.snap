@@ -1,0 +1,1183 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Montage con las props del render > produce el mismo árbol que antes de la vista previa (fotograma 0) 1`] = `
+{
+  "children": [
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "muted": false,
+                      "src": "/v1_0.00_1.50_960x540_ab12cd_v.mp4",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "width": "100%",
+                      },
+                      "volume": 0.8,
+                    },
+                    "type": "OffthreadVideo",
+                  },
+                  "key": null,
+                  "props": {},
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": "scale(1)",
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              null,
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v1-0",
+        "props": {
+          "durationInFrames": 53,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": [
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "filter": "blur(20px) brightness(0.62) saturate(1.25)",
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(-124.80000000000007px, -536.4000000000001px) scale(1.2600000000000002)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(196.5000513843657px, -107.99993148751241px) scale(0.5906248929492381)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                  ],
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "backgroundColor": "black",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": undefined,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              {
+                "children": null,
+                "key": null,
+                "props": {
+                  "style": {
+                    "backgroundColor": "white",
+                    "opacity": 0.55,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "opacity": 0,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "p1-45",
+        "props": {
+          "durationInFrames": 45,
+          "from": 45,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": [
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a1_left.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a2_right.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+              ],
+              "key": null,
+              "props": {
+                "style": {
+                  "backgroundColor": "#0b0b0b",
+                  "flexDirection": "row",
+                  "gap": 2,
+                },
+              },
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "filter": "blur(40px)",
+              "transform": "translateX(960px)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "a1-90",
+        "props": {
+          "durationInFrames": 45,
+          "from": 90,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": {
+                "children": null,
+                "key": null,
+                "props": {
+                  "muted": true,
+                  "src": "/v2_2.00_3.00_960x540_x0.5_h0.4_ab12cd_v.mp4",
+                  "style": {
+                    "height": "100%",
+                    "objectFit": "cover",
+                    "width": "100%",
+                  },
+                  "volume": 0,
+                },
+                "type": "OffthreadVideo",
+              },
+              "key": null,
+              "props": {},
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v2-135",
+        "props": {
+          "durationInFrames": 45,
+          "from": 135,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": null,
+          "key": null,
+          "props": {
+            "style": {
+              "backgroundColor": "black",
+              "opacity": 1,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "dip-0",
+        "props": {
+          "durationInFrames": 6,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": "Sant Pau",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 31.32,
+                    "fontWeight": 600,
+                    "letterSpacing": "-0.01em",
+                    "lineHeight": 1.05,
+                  },
+                },
+                "type": "div",
+              },
+              {
+                "children": "mayo",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 11.879999999999999,
+                    "fontWeight": 500,
+                    "letterSpacing": "0.18em",
+                    "marginTop": 6.48,
+                    "opacity": 0.85,
+                    "textTransform": "uppercase",
+                  },
+                },
+                "type": "div",
+              },
+            ],
+            "key": null,
+            "props": {
+              "style": {
+                "bottom": 43,
+                "color": "white",
+                "fontFamily": "'TM SF Pro', -apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+                "left": 58,
+                "opacity": 0,
+                "position": "absolute",
+                "textShadow": "0 1px 12px rgba(0,0,0,0.35)",
+                "transform": "translateY(10.8px)",
+              },
+            },
+            "type": "div",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "background": "linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 35%)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "title-0.5",
+        "props": {
+          "durationInFrames": 60,
+          "from": 15,
+        },
+        "type": "Sequence",
+      },
+    ],
+    {
+      "children": {
+        "children": null,
+        "key": null,
+        "props": {
+          "style": {
+            "backgroundColor": "black",
+            "opacity": 0.010926199633097156,
+          },
+        },
+        "type": "AbsoluteFill",
+      },
+      "key": null,
+      "props": {
+        "durationInFrames": 15,
+        "from": 165,
+      },
+      "type": "Sequence",
+    },
+    {
+      "children": null,
+      "key": null,
+      "props": {
+        "src": "/music_12.00_6.00_0.50.m4a",
+      },
+      "type": "Html5Audio",
+    },
+  ],
+  "key": null,
+  "props": {
+    "style": {
+      "backgroundColor": "black",
+    },
+  },
+  "type": "AbsoluteFill",
+}
+`;
+
+exports[`Montage con las props del render > produce el mismo árbol que antes de la vista previa (fotograma 4) 1`] = `
+{
+  "children": [
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "muted": false,
+                      "src": "/v1_0.00_1.50_960x540_ab12cd_v.mp4",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "width": "100%",
+                      },
+                      "volume": 0.8,
+                    },
+                    "type": "OffthreadVideo",
+                  },
+                  "key": null,
+                  "props": {},
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": "scale(1.0074925)",
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              null,
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v1-0",
+        "props": {
+          "durationInFrames": 53,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": [
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "filter": "blur(20px) brightness(0.62) saturate(1.25)",
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(-126.11242765489033px, -538.1499035398538px) scale(1.2627342242810216)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(195.16878042740592px, -109.00578171501593px) scale(0.593398374109571)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                  ],
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "backgroundColor": "black",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": undefined,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              {
+                "children": null,
+                "key": null,
+                "props": {
+                  "style": {
+                    "backgroundColor": "white",
+                    "opacity": 0.004400000000000005,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "opacity": 0.5,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "p1-45",
+        "props": {
+          "durationInFrames": 45,
+          "from": 45,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": [
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a1_left.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1.0002404207362885)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a2_right.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1.0002404207362885)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+              ],
+              "key": null,
+              "props": {
+                "style": {
+                  "backgroundColor": "#0b0b0b",
+                  "flexDirection": "row",
+                  "gap": 2,
+                },
+              },
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "filter": "blur(2.8977589618657085px)",
+              "transform": "translateX(30px)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "a1-90",
+        "props": {
+          "durationInFrames": 45,
+          "from": 90,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": {
+                "children": null,
+                "key": null,
+                "props": {
+                  "muted": true,
+                  "src": "/v2_2.00_3.00_960x540_x0.5_h0.4_ab12cd_v.mp4",
+                  "style": {
+                    "height": "100%",
+                    "objectFit": "cover",
+                    "width": "100%",
+                  },
+                  "volume": 0,
+                },
+                "type": "OffthreadVideo",
+              },
+              "key": null,
+              "props": {},
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v2-135",
+        "props": {
+          "durationInFrames": 45,
+          "from": 135,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": null,
+          "key": null,
+          "props": {
+            "style": {
+              "backgroundColor": "black",
+              "opacity": 0.25000000000000006,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "dip-0",
+        "props": {
+          "durationInFrames": 6,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": "Sant Pau",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 31.32,
+                    "fontWeight": 600,
+                    "letterSpacing": "-0.01em",
+                    "lineHeight": 1.05,
+                  },
+                },
+                "type": "div",
+              },
+              {
+                "children": "mayo",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 11.879999999999999,
+                    "fontWeight": 500,
+                    "letterSpacing": "0.18em",
+                    "marginTop": 6.48,
+                    "opacity": 0.85,
+                    "textTransform": "uppercase",
+                  },
+                },
+                "type": "div",
+              },
+            ],
+            "key": null,
+            "props": {
+              "style": {
+                "bottom": 43,
+                "color": "white",
+                "fontFamily": "'TM SF Pro', -apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+                "left": 58,
+                "opacity": 0.6056296296296295,
+                "position": "absolute",
+                "textShadow": "0 1px 12px rgba(0,0,0,0.35)",
+                "transform": "translateY(4.259200000000002px)",
+              },
+            },
+            "type": "div",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "background": "linear-gradient(to top, rgba(0,0,0,0.2119703703703703) 0%, rgba(0,0,0,0) 35%)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "title-0.5",
+        "props": {
+          "durationInFrames": 60,
+          "from": 15,
+        },
+        "type": "Sequence",
+      },
+    ],
+    {
+      "children": {
+        "children": null,
+        "key": null,
+        "props": {
+          "style": {
+            "backgroundColor": "black",
+            "opacity": 0.24999999999999994,
+          },
+        },
+        "type": "AbsoluteFill",
+      },
+      "key": null,
+      "props": {
+        "durationInFrames": 15,
+        "from": 165,
+      },
+      "type": "Sequence",
+    },
+    {
+      "children": null,
+      "key": null,
+      "props": {
+        "src": "/music_12.00_6.00_0.50.m4a",
+      },
+      "type": "Html5Audio",
+    },
+  ],
+  "key": null,
+  "props": {
+    "style": {
+      "backgroundColor": "black",
+    },
+  },
+  "type": "AbsoluteFill",
+}
+`;
+
+exports[`Montage con las props del render > produce el mismo árbol que antes de la vista previa (fotograma 20) 1`] = `
+{
+  "children": [
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "muted": false,
+                      "src": "/v1_0.00_1.50_960x540_ab12cd_v.mp4",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "width": "100%",
+                      },
+                      "volume": 0.8,
+                    },
+                    "type": "OffthreadVideo",
+                  },
+                  "key": null,
+                  "props": {},
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": "scale(1)",
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              null,
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v1-0",
+        "props": {
+          "durationInFrames": 53,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": {
+                  "children": [
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "filter": "blur(20px) brightness(0.62) saturate(1.25)",
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(-152.58899923994568px, -573.4519989865942px) scale(1.3178937484165534)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                    {
+                      "children": null,
+                      "key": null,
+                      "props": {
+                        "src": "/p1_0.00_0.00_960x540_whole_ab12cd.jpg",
+                        "style": {
+                          "height": 1280,
+                          "left": 0,
+                          "position": "absolute",
+                          "top": 0,
+                          "transform": "translate(165.36230684944098px, -131.52625215173487px) scale(0.6554951940636646)",
+                          "transformOrigin": "0 0",
+                          "width": 960,
+                        },
+                      },
+                      "type": "Img",
+                    },
+                  ],
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "backgroundColor": "black",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "AbsoluteFill",
+                },
+                "key": null,
+                "props": {
+                  "style": {
+                    "transform": undefined,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+              {
+                "children": null,
+                "key": null,
+                "props": {
+                  "style": {
+                    "backgroundColor": "white",
+                    "opacity": 0,
+                  },
+                },
+                "type": "AbsoluteFill",
+              },
+            ],
+            "key": null,
+            "props": {},
+            "type": "AbsoluteFill",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "opacity": 1,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "p1-45",
+        "props": {
+          "durationInFrames": 45,
+          "from": 45,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": [
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a1_left.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1.030052592036063)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+                {
+                  "children": {
+                    "children": null,
+                    "key": null,
+                    "props": {
+                      "src": "/a2_right.jpg",
+                      "style": {
+                        "height": "100%",
+                        "objectFit": "cover",
+                        "transform": "scale(1.030052592036063)",
+                        "width": "100%",
+                      },
+                    },
+                    "type": "Img",
+                  },
+                  "key": null,
+                  "props": {
+                    "style": {
+                      "flex": 1,
+                      "height": "100%",
+                      "overflow": "hidden",
+                    },
+                  },
+                  "type": "div",
+                },
+              ],
+              "key": null,
+              "props": {
+                "style": {
+                  "backgroundColor": "#0b0b0b",
+                  "flexDirection": "row",
+                  "gap": 2,
+                },
+              },
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "filter": undefined,
+              "transform": "translateX(0px)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "a1-90",
+        "props": {
+          "durationInFrames": 45,
+          "from": 90,
+        },
+        "type": "Sequence",
+      },
+      {
+        "children": {
+          "children": {
+            "children": {
+              "children": {
+                "children": null,
+                "key": null,
+                "props": {
+                  "muted": true,
+                  "src": "/v2_2.00_3.00_960x540_x0.5_h0.4_ab12cd_v.mp4",
+                  "style": {
+                    "height": "100%",
+                    "objectFit": "cover",
+                    "width": "100%",
+                  },
+                  "volume": 0,
+                },
+                "type": "OffthreadVideo",
+              },
+              "key": null,
+              "props": {},
+              "type": "AbsoluteFill",
+            },
+            "key": null,
+            "props": {},
+            "type": "Fragment",
+          },
+          "key": null,
+          "props": {},
+          "type": "Fragment",
+        },
+        "key": "v2-135",
+        "props": {
+          "durationInFrames": 45,
+          "from": 135,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": null,
+          "key": null,
+          "props": {
+            "style": {
+              "backgroundColor": "black",
+              "opacity": 0,
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "dip-0",
+        "props": {
+          "durationInFrames": 6,
+          "from": 0,
+        },
+        "type": "Sequence",
+      },
+    ],
+    [
+      {
+        "children": {
+          "children": {
+            "children": [
+              {
+                "children": "Sant Pau",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 31.32,
+                    "fontWeight": 600,
+                    "letterSpacing": "-0.01em",
+                    "lineHeight": 1.05,
+                  },
+                },
+                "type": "div",
+              },
+              {
+                "children": "mayo",
+                "key": null,
+                "props": {
+                  "style": {
+                    "fontSize": 11.879999999999999,
+                    "fontWeight": 500,
+                    "letterSpacing": "0.18em",
+                    "marginTop": 6.48,
+                    "opacity": 0.85,
+                    "textTransform": "uppercase",
+                  },
+                },
+                "type": "div",
+              },
+            ],
+            "key": null,
+            "props": {
+              "style": {
+                "bottom": 43,
+                "color": "white",
+                "fontFamily": "'TM SF Pro', -apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+                "left": 58,
+                "opacity": 1,
+                "position": "absolute",
+                "textShadow": "0 1px 12px rgba(0,0,0,0.35)",
+                "transform": "translateY(0px)",
+              },
+            },
+            "type": "div",
+          },
+          "key": null,
+          "props": {
+            "style": {
+              "background": "linear-gradient(to top, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 35%)",
+            },
+          },
+          "type": "AbsoluteFill",
+        },
+        "key": "title-0.5",
+        "props": {
+          "durationInFrames": 60,
+          "from": 15,
+        },
+        "type": "Sequence",
+      },
+    ],
+    {
+      "children": {
+        "children": null,
+        "key": null,
+        "props": {
+          "style": {
+            "backgroundColor": "black",
+            "opacity": 1,
+          },
+        },
+        "type": "AbsoluteFill",
+      },
+      "key": null,
+      "props": {
+        "durationInFrames": 15,
+        "from": 165,
+      },
+      "type": "Sequence",
+    },
+    {
+      "children": null,
+      "key": null,
+      "props": {
+        "src": "/music_12.00_6.00_0.50.m4a",
+      },
+      "type": "Html5Audio",
+    },
+  ],
+  "key": null,
+  "props": {
+    "style": {
+      "backgroundColor": "black",
+    },
+  },
+  "type": "AbsoluteFill",
+}
+`;

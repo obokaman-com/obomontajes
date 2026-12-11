@@ -1,0 +1,12 @@
+.superpowers/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+render/out/
+tools/*
+!tools/make-launcher.sh
+!tools/OboMontajes.icns
+.pytest_cache/
+app/web/dist/
+.playwright-mcp/

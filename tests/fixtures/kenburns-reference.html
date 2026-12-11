@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Zoom con tope: que nadie se salga del cuadro</title>
+<style>
+  body { margin: 0; background: #15161a; color: #eceae6; font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+  main { max-width: 1380px; margin: 0 auto; padding: 28px 24px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  h2 { font-size: 17px; margin: 28px 0 12px; font-weight: 620; }
+  p.lead { margin: 0 0 10px; color: #b9b5ae; max-width: 78ch; }
+  label { color: #d8d4cd; font-size: 14px; user-select: none; }
+  .row { display: grid; gap: 18px; align-items: start; }
+  .row.h { grid-template-columns: repeat(2, 1fr); }
+  .row.v { grid-template-columns: repeat(2, 300px); }
+  figure { margin: 0; }
+  .box { position: relative; overflow: hidden; border-radius: 10px; background: #000; }
+  .h .box { aspect-ratio: 16 / 9; } .v .box { aspect-ratio: 9 / 16; }
+  .box img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .box img.bg { filter: blur(26px) brightness(.62) saturate(1.25); }
+  .subj { position: absolute; border: 2px dashed rgba(255, 214, 120, .9); border-radius: 4px; pointer-events: none; display: none; }
+  .show .subj { display: block; }
+  figcaption { margin-top: 8px; } figcaption b { font-size: 15.5px; }
+  figcaption span { display: block; color: #a9a59e; font-size: 13.5px; margin-top: 2px; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.55); }
+</style></head><body><main>
+<h1>Zoom con tope: que nadie se salga del cuadro</h1>
+<p class="lead">Movimiento como Final Cut. Las fotos que tienen la forma del vídeo van de la foto entera a un 30 % más de zoom. Las que no (vertical en vídeo horizontal y al revés) arrancan ya al 40 % y suman otro 30 %. A la izquierda, sin tope; a la derecha, con tope: el zoom y el desplazamiento nunca dejan fuera a las personas (Apple Vision las detecta en el Mac). La trayectoria se calcula entera antes de empezar, así que nunca se frena a medias ni cambia de rumbo. La foto nunca queda más pequeña que el cuadro; si no deja sitio para acercarse sin cortar a nadie, se queda quieta y es el fondo el que se mueve.</p>
+<label><input type="checkbox" id="show"> Enseñar el recuadro de lo que no puede salir (las caras)</label>
+<h2>Vídeo horizontal</h2>
+<div class="row h" id="rowH"></div>
+<h2>Vídeo vertical</h2>
+<div class="row v" id="rowV"></div>
+</main>
+<script>
+const SHOT = 4.0, MOVE = 1.30, START_MISMATCH = 1.40, MIN_MOVE = 1.12, PAD = 0.02;
+const PHOTOS = { v1: { src: "v1.jpg" }, h1: { src: "h1.jpg" }, h3: { src: "h3.jpg" } };
+const inOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const imgs = {};
+
+// Lo que no puede salir: personas y caras juntas; si no hay, nada (la foto entera manda).
+function subject(det) {
+  // Lo que no puede salir son las caras (con el pelo y la barbilla); sin caras, las personas; sin nada, no hay tope.
+  let all = (det.faces || []).map(([x, y, w, h]) => [x - 0.15 * w, y - 0.35 * h, w * 1.3, h * 1.85]);
+  if (!all.length) all = det.people || [];
+  if (!all.length) return null;
+  const x0 = Math.max(0, Math.min(...all.map((b) => b[0]))), y0 = Math.max(0, Math.min(...all.map((b) => b[1])));
+  const x1 = Math.min(1, Math.max(...all.map((b) => b[0] + b[2]))), y1 = Math.min(1, Math.max(...all.map((b) => b[1] + b[3])));
+  return [x0, y0, x1, y1];
+}
+
+function camera(capped, photo, img, W, H, t) {
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const fits = Math.abs(Math.log((iw / ih) / (W / H))) < Math.log(1.5);
+  const base = fits ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih);
+  let z0 = fits ? 1 : START_MISMATCH, z1 = z0 * MOVE;
+  // recuadro con su margen, pero sin salirse de la foto: una cara pegada al borde de la foto ya está cortada por la foto
+  const S0 = photo.subject && photo.subject.map((v, i) => v * (i % 2 ? ih : iw));
+  const S = S0 && (() => { const mx = (S0[2] - S0[0]) * PAD, my = (S0[3] - S0[1]) * PAD;
+    return [Math.max(0, S0[0] - mx), Math.max(0, S0[1] - my), Math.min(iw, S0[2] + mx), Math.min(ih, S0[3] + my)]; })();
+  let fx = iw / 2, fy = ih / 2;
+  if (S) { fx = (S[0] + S[2]) / 2; fy = (S[1] + S[3]) / 2; }
+  if (capped && S) {
+    const bw = S[2] - S[0], bh = S[3] - S[1];
+    const zmax = Math.min(W / bw, H / bh) / base; // más zoom que esto deja a alguien fuera
+    if (z1 > zmax) {
+      z1 = Math.max(zmax, fits ? 1 : 0);
+      z0 = Math.min(z0, z1 / MIN_MOVE);
+      if (fits) z0 = Math.max(1, z0); // llenando el cuadro no se puede bajar de 1 sin enseñar bordes
+    }
+  }
+  if (capped) { z0 = Math.max(1, z0); z1 = Math.max(1, z1); } // nunca más pequeña que el cuadro
+  // La trayectoria se calcula entera antes de empezar: encuadre inicial y final válidos, y comprobada fotograma a
+  // fotograma; si en medio alguien se saldría, el final se acerca al inicio hasta que todo el recorrido vale.
+  const aspect = H / W;
+  const rect = (z, cx, cy) => ({ w: W / (base * z), cx, cy });
+  const px = 0, py = 0;
+  function fix(r) { // encaja un encuadre: dentro de la foto (o la foto centrada si es más pequeña) y con el recuadro dentro
+    const w = r.w, h = r.w * aspect; let { cx, cy } = r;
+    if (capped && S) {
+      if (w >= S[2] - S[0] + 2 * px) cx = clamp(cx, S[2] + px - w / 2, S[0] - px + w / 2);
+      if (h >= S[3] - S[1] + 2 * py) cy = clamp(cy, S[3] + py - h / 2, S[1] - py + h / 2);
+    }
+    cx = w >= iw ? iw / 2 : clamp(cx, w / 2, iw - w / 2);
+    cy = h >= ih ? ih / 2 : clamp(cy, h / 2, ih - h / 2);
+    return { w, cx, cy };
+  }
+  function ok(r) {
+    const w = r.w, h = r.w * aspect, e = 0.5;
+    const inX = w >= iw ? Math.abs(r.cx - iw / 2) < e : r.cx - w / 2 > -e && r.cx + w / 2 < iw + e;
+    const inY = h >= ih ? Math.abs(r.cy - ih / 2) < e : r.cy - h / 2 > -e && r.cy + h / 2 < ih + e;
+    if (!inX || !inY) return false;
+    if (!capped || !S) return true;
+    return r.cx - w / 2 <= S[0] - px + e && r.cx + w / 2 >= S[2] + px - e && r.cy - h / 2 <= S[1] - py + e && r.cy + h / 2 >= S[3] + py - e;
+  }
+  const lerp = (a, b, p) => ({ w: a.w + (b.w - a.w) * p, cx: a.cx + (b.cx - a.cx) * p, cy: a.cy + (b.cy - a.cy) * p });
+  const key = `${capped}|${photo.src}|${W}x${H}`;
+  let plan = PLANS.get(key);
+  if (!plan) {
+    const r0 = fix(rect(z0, z0 > 1 ? fx : iw / 2, z0 > 1 ? fy : ih / 2));
+    let r1 = fix(rect(z1, fx, fy));
+    // primero se acerca el final al inicio en posición; si ni así vale, se reduce el zoom final hasta que valga
+    search: for (const zk of [1, 0.85, 0.7, 0.55, 0.4, 0.25, 0.1, 0]) {
+      const w = r0.w + (r1.w - r0.w) * zk;
+      for (const k of [1, 0.8, 0.6, 0.4, 0.2, 0]) {
+        const cand = fix({ w, cx: r0.cx + (r1.cx - r0.cx) * k, cy: r0.cy + (r1.cy - r0.cy) * k });
+        let good = true;
+        for (let i = 0; i <= 60 && good; i++) good = ok(lerp(r0, cand, i / 60));
+        if (good) { r1 = cand; break search; }
+      }
+      if (zk === 0) r1 = r0;
+    }
+    plan = { r0, r1 };
+    PLANS.set(key, plan);
+  }
+  // el encuadre se interpola de forma lineal en su tamaño (como Final Cut con sus dos rectángulos), con arranque y frenada suaves
+  const r = lerp(plan.r0, plan.r1, inOutSine(t));
+  const s = W / r.w;
+  return { s, x: W / 2 - r.cx * s, y: H / 2 - r.cy * s, fits, S, still: plan.r0.w === plan.r1.w };
+}
+const PLANS = new Map();
+
+const boxes = [];
+function add(rowId, capped, list) {
+  const fig = document.createElement("figure");
+  fig.innerHTML = `<div class="box"><img class="bg"><img class="fg"><div class="subj"></div><div class="bar"></div></div><figcaption><b>${capped ? "Con tope" : "Sin tope"}</b><span>${capped ? "Nadie se sale: el zoom se para antes y el desplazamiento se queda dentro." : "El zoom elegido, pase lo que pase."}</span></figcaption>`;
+  document.getElementById(rowId).appendChild(fig);
+  boxes.push({ capped, list, box: fig.querySelector(".box"), bg: fig.querySelector(".bg"), fg: fig.querySelector(".fg"), subj: fig.querySelector(".subj"), bar: fig.querySelector(".bar"), shown: null });
+}
+add("rowH", false, ["h1", "v1", "h3"]); add("rowH", true, ["h1", "v1", "h3"]);
+add("rowV", false, ["h1", "v1", "h3"]); add("rowV", true, ["h1", "v1", "h3"]);
+document.getElementById("show").onchange = (e) => document.body.classList.toggle("show", e.target.checked);
+
+fetch("subjects.json").then((r) => r.json()).then((det) => {
+  for (const k of Object.keys(PHOTOS)) { PHOTOS[k].subject = subject(det[k] || {}); imgs[k] = Object.assign(new Image(), { src: PHOTOS[k].src }); }
+  return Promise.all(Object.values(imgs).map((i) => i.decode()));
+}).then(() => requestAnimationFrame(tick));
+
+const t0 = performance.now();
+function tick(now) {
+  const el = (now - t0) / 1000, t = (el % SHOT) / SHOT;
+  for (const b of boxes) {
+    const key = b.list[Math.floor(el / SHOT) % b.list.length], img = imgs[key];
+    const W = b.box.clientWidth, H = b.box.clientHeight;
+    if (b.shown !== key) { b.fg.src = img.src; b.bg.src = img.src; b.shown = key; }
+    const c = camera(b.capped, PHOTOS[key], img, W, H, t);
+    b.fg.style.width = img.naturalWidth + "px"; b.fg.style.height = img.naturalHeight + "px";
+    b.fg.style.transform = `translate(${c.x}px, ${c.y}px) scale(${c.s})`;
+    b.bg.style.display = c.fits ? "none" : "block";
+    if (!c.fits) {
+      // el fondo se acerca despacio; si la foto no puede moverse sin cortar a nadie, es lo que da vida al plano
+      const k = Math.max(W / img.naturalWidth, H / img.naturalHeight) * (1.12 + 0.12 * inOutSine(t));
+      b.bg.style.width = img.naturalWidth + "px"; b.bg.style.height = img.naturalHeight + "px";
+      b.bg.style.transform = `translate(${(W - img.naturalWidth * k) / 2}px, ${(H - img.naturalHeight * k) / 2}px) scale(${k})`;
+    }
+    if (c.S) {
+      Object.assign(b.subj.style, { left: c.x + c.S[0] * c.s + "px", top: c.y + c.S[1] * c.s + "px", width: (c.S[2] - c.S[0]) * c.s + "px", height: (c.S[3] - c.S[1]) * c.s + "px", visibility: "visible" });
+    } else b.subj.style.visibility = "hidden";
+    b.bar.style.width = (t * 100) + "%";
+  }
+  requestAnimationFrame(tick);
+}
+</script>
+</body></html>

@@ -1,0 +1,255 @@
+{
+ "fps": 30,
+ "duration": 30.0,
+ "music_id": "m",
+ "music_offset": 10.0,
+ "items": [
+  {
+   "uuid": "p0",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 0.0,
+   "t_out": 2.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "dip",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p1",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 2.0,
+   "t_out": 4.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.08,
+    "to": 1.0,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "crossfade",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p2",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 4.0,
+   "t_out": 6.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p3",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 6.0,
+   "t_out": 10.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.08,
+    "to": 1.0,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "hero",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 10.0,
+   "t_out": 12.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "punch",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "v",
+   "pair_uuid": null,
+   "kind": "video",
+   "t_in": 12.0,
+   "t_out": 20.0,
+   "src_in": 2.0,
+   "src_out": 10.0,
+   "motion": {
+    "type": "none"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.3,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p4",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 20.0,
+   "t_out": 22.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "punch",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p5",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 22.0,
+   "t_out": 24.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.08,
+    "to": 1.0,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p6",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 24.0,
+   "t_out": 26.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p7",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 26.0,
+   "t_out": 28.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.08,
+    "to": 1.0,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "none",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  },
+  {
+   "uuid": "p8",
+   "pair_uuid": null,
+   "kind": "photo",
+   "t_in": 28.0,
+   "t_out": 30.0,
+   "src_in": null,
+   "src_out": null,
+   "motion": {
+    "type": "kenburns",
+    "from": 1.0,
+    "to": 1.08,
+    "pan": "center",
+    "easing": "easeInOutCubic"
+   },
+   "transition_in": "cut",
+   "accent": "punch",
+   "natural_audio": 0.0,
+   "speed": 1.0,
+   "ramp": null,
+   "frame": null
+  }
+ ],
+ "titles": [
+  {
+   "text": "Sant Pau",
+   "sub": "29.11.2026",
+   "t_in": 0.0,
+   "t_out": 4.0
+  }
+ ],
+ "fade_out": 1.5
+}

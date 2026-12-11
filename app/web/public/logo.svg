@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+            <defs>
+              <clipPath id="sqC"><rect width="180" height="180" rx="40"/></clipPath>
+              <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#35486f"/><stop offset="1" stop-color="#20242e"/>
+              </linearGradient>
+              <linearGradient id="slateC" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5a86b8"/><stop offset=".55" stop-color="#f0a77a"/><stop offset=".56" stop-color="#2d4f63"/><stop offset="1" stop-color="#1f3a4a"/>
+              </linearGradient>
+              <clipPath id="bodyC"><rect x="34" y="78" width="112" height="70" rx="10"/></clipPath>
+            </defs>
+            <g clip-path="url(#sqC)">
+              <rect width="180" height="180" fill="url(#bgC)"/>
+              <rect x="34" y="78" width="112" height="70" rx="10" fill="url(#slateC)"/>
+              <g clip-path="url(#bodyC)">
+                <circle cx="112" cy="116" r="13" fill="#ffe2b0"/>
+                <path d="M34 122 L60 108 L78 118 L100 104 L146 124 V148 H34Z" fill="#203845"/>
+              </g>
+              <rect x="34" y="78" width="112" height="70" rx="10" fill="none" stroke="#fff" stroke-opacity=".45"/>
+              <!-- palo de la claqueta, abierto, con franjas de atardecer -->
+              <g transform="rotate(-17 38 72)">
+                <rect x="34" y="56" width="114" height="18" rx="5" fill="#fff"/>
+                <g>
+                  <path d="M50 56 h16 l-10 18 h-16z" fill="#f0a77a"/>
+                  <path d="M80 56 h16 l-10 18 h-16z" fill="#ffd48a"/>
+                  <path d="M110 56 h16 l-10 18 h-16z" fill="#8ef0d0"/>
+                  <path d="M140 56 h8 v4 l-8 14 h-14z" fill="#7fa8e0"/>
+                </g>
+              </g>
+              <circle cx="38" cy="73" r="5" fill="#fff"/>
+            </g>
+            <rect x=".5" y=".5" width="179" height="179" rx="40" fill="none" stroke="rgba(255,255,255,.25)"/>
+          </svg>
