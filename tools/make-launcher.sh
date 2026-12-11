@@ -43,9 +43,12 @@ PLIST="$APP/Contents/Info.plist"
   -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" \
   -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string obomontajes" \
   "$PLIST"
-# El icono del montaje (claqueta del atardecer) sustituye al genérico del applet.
+# El icono del montaje (claqueta del atardecer) sustituye al genérico del applet. osacompile también deja el genérico
+# en Assets.car con CFBundleIconName, que macOS prefiere a applet.icns: se quitan los dos.
 if [ -f "$REPO/tools/OboMontajes.icns" ]; then
   cp "$REPO/tools/OboMontajes.icns" "$APP/Contents/Resources/applet.icns"
+  /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$PLIST" 2>/dev/null || true
+  rm -f "$APP/Contents/Resources/Assets.car"
 fi
 # El sello cubre Info.plist y los recursos: se rehace después de cambiarlos.
 codesign --force --sign - "$APP" >/dev/null

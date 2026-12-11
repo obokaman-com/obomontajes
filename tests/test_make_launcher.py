@@ -38,3 +38,12 @@ def test_a_double_click_opens_the_app_and_obomontajes_start_only_starts_the_serv
 
 def test_the_app_is_signed_after_its_info_plist_changes(app):
     subprocess.run(["codesign", "--verify", "--strict", str(app)], check=True, capture_output=True)
+
+
+def test_the_app_shows_the_montage_icon_not_the_generic_script_one(app):
+    """osacompile deja `CFBundleIconName` apuntando al icono genérico de Assets.car, y macOS lo prefiere a
+    `CFBundleIconFile`: sin quitarlo, la app sale con el icono de script aunque applet.icns sea el nuestro."""
+    info = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+    res = app / "Contents" / "Resources"
+    assert "CFBundleIconName" not in info and not (res / "Assets.car").exists()
+    assert (res / f"{info['CFBundleIconFile']}.icns").read_bytes() == (REPO / "tools" / "OboMontajes.icns").read_bytes()
