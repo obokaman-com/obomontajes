@@ -47,3 +47,18 @@ def test_the_app_shows_the_montage_icon_not_the_generic_script_one(app):
     res = app / "Contents" / "Resources"
     assert "CFBundleIconName" not in info and not (res / "Assets.car").exists()
     assert (res / f"{info['CFBundleIconFile']}.icns").read_bytes() == (REPO / "tools" / "OboMontajes.icns").read_bytes()
+
+
+def test_every_size_of_the_icon_is_the_whole_drawing(tmp_path):
+    """Cada tamaño del .icns es el dibujo entero reducido, no un recorte: el Dock usa los de 128 a 512."""
+    import cv2
+    import numpy as np
+    out = tmp_path / "obo.iconset"
+    subprocess.run(["iconutil", "-c", "iconset", "-o", str(out), str(REPO / "tools" / "OboMontajes.icns")], check=True)
+    big = cv2.imread(str(out / "icon_512x512@2x.png"), cv2.IMREAD_UNCHANGED).astype(float)
+    for png in out.glob("*.png"):
+        img = cv2.imread(str(png), cv2.IMREAD_UNCHANGED).astype(float)
+        if img.shape[0] < 64:  # tan pequeño, dos formas de reducir ya difieren tanto como un recorte
+            continue
+        want = cv2.resize(big, img.shape[1::-1], interpolation=cv2.INTER_AREA)
+        assert np.abs(img - want).mean() < 10, png.name  # reducido con sips, hasta 4; los recortados daban 66-83
